@@ -1,0 +1,15 @@
+name: bound_b200_069
+description: A warm, in-memory recipe box with browsing, favorites, and recipes.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
