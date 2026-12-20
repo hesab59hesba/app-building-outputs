@@ -1,0 +1,45 @@
+import 'package:flutter/material.dart';
+
+import 'screens/home_shell.dart';
+import 'state/habit_tracker_store.dart';
+import 'theme/app_theme.dart';
+
+class HabitTrackerApp extends StatefulWidget {
+  const HabitTrackerApp({super.key, this.store});
+
+  /// Optional injected store, useful for deterministic tests.
+  final HabitTrackerStore? store;
+
+  @override
+  State<HabitTrackerApp> createState() => _HabitTrackerAppState();
+}
+
+class _HabitTrackerAppState extends State<HabitTrackerApp> {
+  late final HabitTrackerStore _store;
+  late final bool _ownsStore;
+
+  @override
+  void initState() {
+    super.initState();
+    _ownsStore = widget.store == null;
+    _store = widget.store ?? HabitTrackerStore();
+  }
+
+  @override
+  void dispose() {
+    if (_ownsStore) _store.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Load 29-0',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.system,
+      home: HomeShell(store: _store),
+    );
+  }
+}
