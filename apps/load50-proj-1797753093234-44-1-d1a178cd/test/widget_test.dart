@@ -1,0 +1,16 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:load_44_1/main.dart';
+
+void main() {
+  testWidgets('shows the daily checklist with seeded habits', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const HabitApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('Daily checklist'), findsOneWidget);
+    expect(find.text('Drink water'), findsOneWidget);
+    expect(find.byType(NavigationBar), findsOneWidget);
+  });
+}
