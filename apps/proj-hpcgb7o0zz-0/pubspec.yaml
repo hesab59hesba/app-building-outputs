@@ -1,6 +1,6 @@
-name: tip_splitter_two
-description: A simple tip calculator that splits the bill and tip between people.
-publish_to: none
+name: day_counter
+description: A simple day counter for any person and any event, with one-tap reset to zero.
+publish_to: 'none'
 version: 1.0.0+1
 
 environment:
@@ -11,8 +11,10 @@ dependencies:
     sdk: flutter
 
 dev_dependencies:
+  flutter_launcher_icons: ^0.14.4
   flutter_test:
     sdk: flutter
+  image: ^4.5.0
 
 flutter:
   uses-material-design: true
